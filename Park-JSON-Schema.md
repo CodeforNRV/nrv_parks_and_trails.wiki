@@ -17,6 +17,7 @@
             "phone": 1234567890,
             "fax": 9087654321,
             "email": "yogi.bear@park.gov"
+            "address": {}
         }
         "steward": {
             "organization": "Blacksburg Parks and Rec",
