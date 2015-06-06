@@ -13,9 +13,19 @@
         "state": "VA",
         "zip": "24060",
         "description": "Long field description about the park",
+        "contact": {
+            "phone": 1234567890,
+            "fax": 9087654321,
+            "email": "yogi.bear@park.gov"
+        }
         "steward": {
             "organization": "Blacksburg Parks and Rec",
-            "url": "http://bb_park&rec.gov/changeme"
+            "url": "http://bb_park&rec.gov/changeme",
+            "contact": {
+                "phone": 1234567890,
+                "fax": 9087654321,
+                "email": "ranger.smith@park.gov"
+            }
         },
         "url": "http://blacksburg.gov/TheParkName.html",
         "hours": {
