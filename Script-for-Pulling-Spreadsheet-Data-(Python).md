@@ -1,8 +1,10 @@
 Work in progress.
 
-    import json
-    import gspread
+    import json    # Import JSON library
+    import gspread # Import gspread library
     
+    #%%
+    # Import credentials obtained from key generator
     from oauth2client.client import SignedJwtAssertionCredentials
     
     json_key = json.load(open('C:/Users/Josh/Documents/Code for NRV/'
@@ -14,76 +16,22 @@ Work in progress.
     gc = gspread.authorize(credentials)
     wks = gc.open("NRV Parks List").sheet1
     
-    valuesCol01 = wks.col_values(1)
-    nParks = len(valuesCol01)-1
-    #for i in range(1,len(valuesCol01)):
-    #    valuesCol01[i] = int(valuesCol01[i])
+    #%%
+    valuesCol01 = wks.col_values(1) # Use col_values to get data from nth column
+    valuesRow01 = wks.row_values(1) # Use row_values to get data from mth row
+    nParks = len(valuesCol01)-1    # Number of parks, exclude header row
+    cols = len(wks.row_values(1)) # Get length of header row for comparison later
     
-    for i in range(nParks):
-        currentRow = wks.row_values(8)
+    rowData = [] # Initialize list of row data
+    rowLen = []  # Initialize list of row lengths
     
-    parkData = {
-        "id": 123,
-        "name": "The Park Name",
-        "alt_names": [
-            "Another Name for the Park", "A Park by Any Other Name"
-        ],
-        "location": {
-            "lat": 37.2534,
-            "lng": -82.1234
-        },
-        "address": "1234 Park Rd",
-        "city": "Blacksburg",
-        "state": "VA",
-        "zip": "24060",
-        "description": "Long field description about the park",
-        "contact": {
-            "phone": 1234567890,
-            "fax": 9087654321,
-            "email": "yogi.bear@park.gov"
-            "address": {}
-        }
-        "steward": {
-            "organization": "Blacksburg Parks and Rec",
-            "url": "http://bb_park&rec.gov/changeme",
-            "contact": {
-                "phone": 1234567890,
-                "fax": 9087654321,
-                "email": "ranger.smith@park.gov"
-            }
-        },
-        "url": "http://blacksburg.gov/TheParkName.html",
-        "hours": {
-    
-        },
-        "fees": {
-    
-        },
-        "amenities": [
-            {
-                "type": "swing",
-                "locations": [{
-                    "lat": 12.1234,
-                    "lng": -12.1234
-                },],
-                "hours":{
-                },
-                "fees": {
-                },
-                "reservations": {
-                    "available": "Yes",
-                    "required": "No",
-                    "reservationUrl": ,
-                }
-            },{
-                "type": "parking",
-                "locations": [{
-                    "lat": 12.1235,
-                    "lng": -12.1235
-                },{
-                    "lat": 12.1236,
-                    "lng": -12.1236
-                }]
-            }
-        ]
-    }
+    # Grab each row from s/sheet (start from 1 since row 0 returns empty element):
+    for i in range(1,nParks+2):
+        if len(wks.row_values(i)) == cols:
+            rowData.append(wks.row_values(i))
+        else:
+            nLess = cols - len(wks.row_values(i))
+            kRow = wks.row_values(i)
+            for n in range(nLess):
+                kRow.append([])
+            rowData.append(kRow)
