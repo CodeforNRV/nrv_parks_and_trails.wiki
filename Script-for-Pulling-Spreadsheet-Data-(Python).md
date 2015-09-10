@@ -35,3 +35,38 @@ Work in progress.
             for n in range(nLess):
                 kRow.append([])
             rowData.append(kRow)
+
+    #%%
+    for i in range(1,nParks+1):
+        iRow = rowData[i]
+        parkID = int(float(iRow[0])) # Return an integer ID no.
+        if iRow[2] != []:            # If the list element is not empty...
+            altNames = iRow[2].strip().split(',') # Parse the alternate names
+        if iRow[5] != []:
+            addressList = iRow[5].strip().split(';') # Parse the address
+            cityStateZip = addressList[1].strip().split(',') # Split c/s/z
+            stateZip = cityStateZip[1].strip().split(' ')    # Split s/z
+        if iRow[6] != []:
+            latlon = iRow[6].strip().split(',') # Split the lat/long entry
+        if iRow[8] != []:
+            amenities = iRow[8].strip().split(',') # Split the amenities entries
+        parkData = {}
+        parkData['ID'] = parkID
+        parkData['Name'] = iRow[1]
+        parkData['Alt Names'] = altNames
+        parkData['Description'] = iRow[3]
+        parkData['Steward'] = iRow[4]
+        parkData['Address'] = addressList[0]
+        parkData['City'] = cityStateZip[0]
+        parkData['State'] = stateZip[0]
+        parkData['Zip'] = stateZip[1]
+        parkData['Location'] = {}
+        parkData['Location']['lat'] = float(latlon[0])
+        parkData['Location']['lon'] = float(latlon[1])
+        parkData['URL'] = iRow[7]
+        parkData['Amenities and Activities'] = amenities
+        parkData['Hours'] = iRow[9]
+        parkData['Cost'] = iRow[10]
+    # Save parkData as a JSON file ?????:
+    with open('JSONSchema.txt','w') as outFile:
+        json.dump(parkData,outFile)
